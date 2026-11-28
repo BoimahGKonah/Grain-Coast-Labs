@@ -1,0 +1,42 @@
+// Database schema: the single source of truth for the models.
+// Development uses SQLite (this file). Production uses PostgreSQL via
+// prisma/postgres/schema.prisma, which is GENERATED from this file by
+// `npm run db:pg:schema` (Vercel does it automatically). See README.md.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// A message sent through the /contact form.
+model ContactMessage {
+  id           String   @id @default(cuid())
+  name         String
+  email        String
+  organization String?
+  phone        String?
+  /// project | partnership | investment | academy | research | careers | other
+  type         String
+  /// An industry id from src/data/industries.ts
+  sector       String?
+  message      String
+  createdAt    DateTime @default(now())
+}
+
+/// A newsletter subscriber or Academy waitlist entry.
+model Subscriber {
+  id        String   @id @default(cuid())
+  email     String
+  /// newsletter | academy
+  list      String
+  name      String?
+  track     String?
+  county    String?
+  createdAt DateTime @default(now())
+
+  @@unique([email, list])
+}

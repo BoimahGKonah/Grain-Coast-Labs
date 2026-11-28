@@ -1,0 +1,43 @@
+// GENERATED from prisma/schema.prisma by scripts/make-postgres-schema.mjs.
+// Do not edit: change prisma/schema.prisma and re-run `npm run db:pg:schema`.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  // Pooled connection for the running site (Neon "pooled" / Supabase port 6543).
+  url       = env("DATABASE_URL")
+  // Direct connection for migrations (Neon "direct" / Supabase port 5432).
+  directUrl = env("DIRECT_URL")
+}
+
+/// A message sent through the /contact form.
+model ContactMessage {
+  id           String   @id @default(cuid())
+  name         String
+  email        String
+  organization String?
+  phone        String?
+  /// project | partnership | investment | academy | research | careers | other
+  type         String
+  /// An industry id from src/data/industries.ts
+  sector       String?
+  message      String
+  createdAt    DateTime @default(now())
+}
+
+/// A newsletter subscriber or Academy waitlist entry.
+model Subscriber {
+  id        String   @id @default(cuid())
+  email     String
+  /// newsletter | academy
+  list      String
+  name      String?
+  track     String?
+  county    String?
+  createdAt DateTime @default(now())
+
+  @@unique([email, list])
+}
