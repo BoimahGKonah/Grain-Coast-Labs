@@ -5,12 +5,20 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const source = readFileSync("prisma/schema.prisma", "utf8");
 
+// The direct (non-pooled) URL used for migrations. DIRECT_URL wins if set;
+// otherwise use STORE_DATABASE_URL, which a database connected through
+// Vercel Storage (with the "STORE" prefix) provides automatically.
+const directEnv =
+  process.env.DIRECT_URL || !process.env.STORE_DATABASE_URL
+    ? "DIRECT_URL"
+    : "STORE_DATABASE_URL";
+
 const datasource = `datasource db {
   provider  = "postgresql"
   // Pooled connection for the running site (Neon "pooled" / Supabase port 6543).
   url       = env("DATABASE_URL")
   // Direct connection for migrations (Neon "direct" / Supabase port 5432).
-  directUrl = env("DIRECT_URL")
+  directUrl = env("${directEnv}")
 }`;
 
 const replaced = source.replace(/datasource db \{[\s\S]*?\n\}/, datasource);
