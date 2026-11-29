@@ -58,7 +58,7 @@ content updates its answers too.
 
 1. Create `src/content/insights/my-article.md`. The file name becomes the address
    `/insights/my-article`.
-2. Start it with front matter (copy it from `sample-article.md`):
+2. Start it with front matter (copy it from `introducing-grain-coast-labs.md`):
    ```yaml
    ---
    title: "My article title"
@@ -70,7 +70,6 @@ content updates its answers too.
    ```
 3. Write the article in Markdown below it. Use `status: coming-soon` (and no
    date or body) to list an article that isn't written yet.
-4. Delete `sample-article.md` before launch.
 
 ### Add a real photo
 
@@ -143,18 +142,18 @@ Listed with explanations in `.env.example`. Never commit `.env`.
 
 ---
 
-## Before launch: remaining placeholders
+## Before launch: things to confirm
+
+Every placeholder has been filled with a sensible default. Review these and
+change any that aren't right:
 
 | What | Where |
 |---|---|
-| Email `[hello@graincoastlabs.com]` | `src/data/navigation.ts` |
-| Phone / WhatsApp `[+231 XX XXX XXXX]` | `src/data/navigation.ts` |
-| Social links (all `#`) | `src/data/navigation.ts` (remove any you don't use) |
-| Academy dates and fees `[TO BE ANNOUNCED]` | `src/content/academy.ts` (fine to keep until known) |
-| Privacy page (still a placeholder) | `src/app/privacy/page.tsx` |
-| Accessibility page (still a placeholder) | `src/app/accessibility/page.tsx` |
-| Sample article | delete `src/content/insights/sample-article.md` |
-| Real photos | replace illustrations as photos become available |
+| Privacy notice: company name, retention (24 months), reply time (30 days), providers (Vercel, Neon, Resend) | `src/content/pages/privacy.md` (have it checked by someone with legal knowledge) |
+| Accessibility reply time (5 working days) | `src/content/pages/accessibility.md` |
+| Academy dates and fees ("announced to the waitlist first") | `src/content/academy.ts` |
+| Facebook link (removed until the page exists) | `src/data/navigation.ts` |
+| Real photos (illustrations for now) | see "Add a real photo" above |
 
 ---
 

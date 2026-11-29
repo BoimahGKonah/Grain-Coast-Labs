@@ -4,9 +4,9 @@ title: "Privacy notice"
 description: "What information Grain Coast Labs collects through this website, why, where it is kept, and the choices you have."
 ---
 
-**Effective date: [Effective date]**
+**Effective date: 29 November 2026**
 
-This notice explains what information [Registered company name] ("Grain Coast Labs", "we") collects through this website, why we collect it, and what you can do about it. We have written it in plain language. If anything is unclear, [contact us](/contact).
+This notice explains what information Grain Coast Labs ("Grain Coast Labs", "we") collects through this website, why we collect it, and what you can do about it. We have written it in plain language. If anything is unclear, [contact us](/contact).
 
 ## The short version
 
@@ -39,6 +39,10 @@ Ask Grain is an optional chat that answers questions about Grain Coast Labs. Whe
 
 When you visit, our hosting provider automatically receives technical information such as your **IP address**, browser type and the pages requested. This is used to deliver the site, keep it secure and prevent abuse. For example, we briefly use IP addresses to limit how many forms can be sent in a short time. We do not use this information to identify you or build a profile of you.
 
+### When you message us on WhatsApp
+
+If you use the WhatsApp button or link, your messages are sent through **WhatsApp**, a service of Meta, and are handled under WhatsApp's own terms and privacy policy. We see your phone number and the messages you send us, and use them only to reply to you.
+
 ### On your own device
 
 If you turn on **Lite mode** in the footer, your choice is saved on your device (in your browser's local storage) so the site remembers it. It is never sent to us. You can clear it in your browser settings.
@@ -54,16 +58,17 @@ If you turn on **Lite mode** in the footer, your choice is saved on your device 
 
 We use a small number of service providers to operate the site. They process information only to provide their service to us:
 
-- **[Hosting provider, e.g. Vercel]**: runs the website and receives the technical information described above.
-- **[Database provider, e.g. Neon]**: stores the messages and sign-ups you send through the forms.
+- **Vercel**: runs the website and receives the technical information described above.
+- **Neon**: stores the messages and sign-ups you send through the forms.
 - **Anthropic**: provides the AI model for Ask Grain (only if you use it).
-- **[Email provider, if used]**: delivers a copy of contact messages to our team's inbox.
+- **Resend** (only if email notifications are switched on): delivers a copy of contact messages to our team's inbox.
+- **WhatsApp (Meta)**: carries any WhatsApp messages you choose to send us.
 
 Some of these providers may store or process information outside Liberia.
 
 ## How long we keep information
 
-- **Contact messages:** for as long as we need to respond and follow up, and then for no longer than [retention period, e.g. 24 months].
+- **Contact messages:** for as long as we need to respond and follow up, and then for no longer than 24 months.
 - **Newsletter and waitlist sign-ups:** until you unsubscribe or ask us to remove you, or until the list is no longer used.
 - **Technical logs:** kept by our hosting provider for a short period under its own policies.
 
@@ -76,7 +81,7 @@ You can ask us to:
 - delete your information,
 - stop sending you the newsletter or Academy updates.
 
-Send your request through the [contact form](/contact) or to **[hello@graincoastlabs.com]**. We will reply within [response time, e.g. 30 days]. We may need to confirm your identity before sharing or deleting information.
+Send your request through the [contact form](/contact) or to **[graincoastlabs@gmail.com](mailto:graincoastlabs@gmail.com)**. We will reply within 30 days. We may need to confirm your identity before sharing or deleting information.
 
 ## Keeping information safe
 
@@ -92,6 +97,6 @@ We may update this notice when the website or our services change. The effective
 
 ## Contact
 
-[Registered company name]
-[Registered address], Monrovia, Liberia
-Email: **[hello@graincoastlabs.com]** · [Contact form](/contact)
+Grain Coast Labs
+Monrovia, Liberia
+Email: **[graincoastlabs@gmail.com](mailto:graincoastlabs@gmail.com)** · [Contact form](/contact)

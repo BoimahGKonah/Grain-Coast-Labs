@@ -147,7 +147,7 @@ function buildKnowledge(): string {
         ...tracks.items.map((t) => `- ${t.name}. For: ${t.audience}`),
         `${conditions.title}. ${conditions.intro}`,
         ...conditions.items.map((c) => `- ${c.name}: ${c.text}`),
-        `${waitlist.datesAndFees.replace("[TO BE ANNOUNCED]", "not announced yet")}.`,
+        `${waitlist.datesAndFees} No dates or fees have been published yet.`,
         "To be notified, join the waitlist on /academy#waitlist (name, email, track, county).",
       ].join("\n"),
     ),
@@ -160,7 +160,7 @@ function buildKnowledge(): string {
     ),
   );
 
-  const insights = getAllInsights().filter((a) => a.slug !== "sample-article");
+  const insights = getAllInsights();
   parts.push(
     section(
       "Insights articles (page /insights)",
@@ -179,7 +179,8 @@ function buildKnowledge(): string {
       [
         "The best way to reach us is the contact form on /contact. It accepts projects, partnerships, investment, Academy/training, research collaboration and careers enquiries. Use /contact?type=partner for partnerships.",
         `Email: ${known(contactInfo.email)}`,
-        `Phone / WhatsApp: ${known(contactInfo.phone)}`,
+        `Phone / WhatsApp: ${known(contactInfo.phone)}. To chat on WhatsApp, use this link: [Chat on WhatsApp](${contactInfo.whatsapp})`,
+        `Email link: [${contactInfo.email}](mailto:${contactInfo.email})`,
         `Location: ${contactInfo.location}`,
         `Hours: ${contactSide.hours}`,
         contactSide.slowConnection,

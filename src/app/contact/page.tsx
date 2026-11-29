@@ -39,13 +39,28 @@ export default function ContactPage() {
               <div className="flex flex-col gap-1">
                 <dt className="text-sm text-muted">Email</dt>
                 <dd className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <span className="font-medium break-all text-heading">{contactInfo.email}</span>
+                  <a
+                    href={`mailto:${contactInfo.email}`}
+                    className="font-medium break-all text-heading underline decoration-line-strong underline-offset-4 hover:text-accent hover:decoration-accent"
+                  >
+                    {contactInfo.email}
+                  </a>
                   <CopyButton value={contactInfo.email} label="Copy email address" />
                 </dd>
               </div>
               <div className="flex flex-col gap-1">
                 <dt className="text-sm text-muted">{contactSide.whatsappLabel}</dt>
-                <dd className="font-medium text-heading">{contactInfo.phone}</dd>
+                <dd>
+                  <a
+                    href={contactInfo.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-heading underline decoration-line-strong underline-offset-4 hover:text-accent hover:decoration-accent"
+                  >
+                    {contactInfo.phone}
+                    <span className="sr-only"> (opens WhatsApp)</span>
+                  </a>
+                </dd>
               </div>
               <div className="flex flex-col gap-1">
                 <dt className="text-sm text-muted">Location</dt>

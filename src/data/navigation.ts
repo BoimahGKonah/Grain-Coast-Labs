@@ -33,20 +33,30 @@ export const legalLinks: NavLink[] = [
   { label: "Accessibility", href: "/accessibility" },
 ];
 
-/** Unknown facts stay as visible [placeholders] until confirmed. */
+/** Contact details, shown in the footer, on /contact and to Ask Grain. */
 export const contactInfo = {
   location: "Monrovia, Liberia",
-  email: "[hello@graincoastlabs.com]",
-  phone: "[+231 XX XXX XXXX]",
+  email: "graincoastlabs@gmail.com",
+  /** Shown to people. */
+  phone: "+90 533 875 11 86",
+  /** Opens a WhatsApp chat with a ready-typed greeting. */
+  whatsapp: `https://wa.me/905338751186?text=${encodeURIComponent("Hello Grain Coast Labs, ")}`,
 };
 
-export type SocialLink = { name: string; icon: IconName; href: string };
+export type SocialLink = {
+  name: string;
+  icon: IconName;
+  href: string;
+  /** Screen-reader label for the icon link. */
+  label: string;
+};
 
-/** TODO: replace "#" with the real profile URLs once the accounts exist. */
+/**
+ * Footer social links. When the Facebook page exists, add:
+ *   { name: "Facebook", icon: "facebook", href: "https://www.facebook.com/<page>", label: "Grain Coast Labs on Facebook" }
+ * Add LinkedIn, YouTube, X or GitHub back here when those accounts exist
+ * (their icons are still in src/components/ui/Icon.tsx).
+ */
 export const socialLinks: SocialLink[] = [
-  { name: "LinkedIn", icon: "linkedin", href: "#" },
-  { name: "X", icon: "x", href: "#" },
-  { name: "Facebook", icon: "facebook", href: "#" },
-  { name: "GitHub", icon: "github", href: "#" },
-  { name: "YouTube", icon: "youtube", href: "#" },
+  { name: "WhatsApp", icon: "whatsapp", href: "https://wa.me/905338751186", label: "Chat with Grain Coast Labs on WhatsApp" },
 ];

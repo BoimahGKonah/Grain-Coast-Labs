@@ -66,15 +66,25 @@ export function SiteFooter() {
             </h2>
             <address className="flex flex-col gap-2 text-sm not-italic text-lead">
               <span>{contactInfo.location}</span>
-              <span>{contactInfo.email}</span>
-              <span>{contactInfo.phone}</span>
+              <a href={`mailto:${contactInfo.email}`} className="inline-flex min-h-11 items-center hover:text-accent">
+                {contactInfo.email}
+              </a>
+              <a
+                href={contactInfo.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center hover:text-accent"
+              >
+                {contactInfo.phone}
+                <span className="sr-only"> (WhatsApp)</span>
+              </a>
             </address>
             <ul className="flex flex-wrap gap-2 pt-2">
               {socialLinks.map((social) => (
                 <li key={social.name}>
                   <a
                     href={social.href}
-                    aria-label={`Grain Coast Labs on ${social.name}`}
+                    aria-label={social.label}
                     className="inline-flex size-11 items-center justify-center rounded-control border border-line text-lead transition-colors hover:border-accent hover:text-accent"
                   >
                     <Icon name={social.icon} size={20} />

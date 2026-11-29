@@ -121,53 +121,57 @@
   }
 }
 
-/* Paper scope: the default light tokens, re-applied. Use inside an ink band
-   for content that should always look printed on paper (e.g. illustrations). */
-.theme-paper {
-  --color-night: #e7e7db;
-  --color-deep: #dcdbcc;
-  --color-surface: #efefe6;
-  --color-surface-2: #dcdbcc;
-  --color-line: #c8c7b6;
-  --color-line-strong: #a8a795;
-  --color-line-input: #7c7d70;
-  --color-heading: #161815;
-  --color-body: #272924;
-  --color-lead: #4a4c45;
-  --color-muted: #5c5e56;
-  --color-accent: #0b6576;
-  --color-accent-ink: #f2f2ea;
-  --color-blue: #1d4ed8;
-  --color-green: #1e6b4c;
-  --color-amber: #6b4e00;
-  --color-amber-bg: #f2e2a2;
-  --color-danger: #b42318;
-  color: var(--color-body);
-  color-scheme: light;
-}
+/* Colour scopes live in the base layer, so utility classes on the same
+   element (text-green, text-accent…) still win over their default colour. */
+@layer base {
+  /* Paper scope: the default light tokens, re-applied. Use inside an ink band
+     for content that should always look printed on paper (e.g. illustrations). */
+  .theme-paper {
+    --color-night: #e7e7db;
+    --color-deep: #dcdbcc;
+    --color-surface: #efefe6;
+    --color-surface-2: #dcdbcc;
+    --color-line: #c8c7b6;
+    --color-line-strong: #a8a795;
+    --color-line-input: #7c7d70;
+    --color-heading: #161815;
+    --color-body: #272924;
+    --color-lead: #4a4c45;
+    --color-muted: #5c5e56;
+    --color-accent: #0b6576;
+    --color-accent-ink: #f2f2ea;
+    --color-blue: #1d4ed8;
+    --color-green: #1e6b4c;
+    --color-amber: #6b4e00;
+    --color-amber-bg: #f2e2a2;
+    --color-danger: #b42318;
+    color: var(--color-body);
+    color-scheme: light;
+  }
 
-/* Near-black band: the same tokens, dark values. Add with bg-night. */
-.theme-ink {
-  --color-night: #161815;
-  --color-deep: #1d1f1b;
-  --color-surface: #20221e;
-  --color-surface-2: #2a2c27;
-  --color-line: #34362f;
-  --color-line-strong: #4a4c44;
-  --color-line-input: #7a7c72;
-  --color-heading: #f2f2ea;
-  --color-body: #e7e7db;
-  --color-lead: #bdbeb2;
-  --color-muted: #a3a498;
-  --color-accent: #38d6f5; /* the original signal cyan */
-  --color-accent-ink: #04111f;
-  --color-blue: #3b82f6;
-  --color-green: #34d399;
-  --color-amber: #fcd34d;
-  --color-amber-bg: #2a2410;
-  --color-danger: #f87171;
-  color: var(--color-body);
-  color-scheme: dark;
+  /* Near-black band: the same tokens, dark values. Add with bg-night. */
+  .theme-ink {
+    --color-night: #161815;
+    --color-deep: #1d1f1b;
+    --color-surface: #20221e;
+    --color-surface-2: #2a2c27;
+    --color-line: #34362f;
+    --color-line-strong: #4a4c44;
+    --color-line-input: #7a7c72;
+    --color-heading: #f2f2ea;
+    --color-body: #e7e7db;
+    --color-lead: #bdbeb2;
+    --color-muted: #a3a498;
+    --color-accent: #38d6f5; /* the original signal cyan */
+    --color-accent-ink: #04111f;
+    --color-blue: #3b82f6;
+    --color-green: #34d399;
+    --color-amber: #fcd34d;
+    --color-amber-bg: #2a2410;
+    --color-danger: #f87171;
+    color: var(--color-body);
+    color-scheme: dark;
+  }
 }
 
 @layer base {
@@ -330,4 +334,5 @@ html[data-lite="true"] header {
   backdrop-filter: none;
   background-color: var(--color-night);
 }
+
 

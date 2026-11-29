@@ -4,10 +4,11 @@ import type { ReactNode } from "react";
 /**
  * Renders an assistant reply safely, without HTML: paragraphs, "- " bullet
  * lists, **bold**, and [text](/path) links. Only site paths (starting with
- * "/") and https:// URLs become links; anything else stays plain text.
+ * "/"), https:// URLs and mailto: email links become links; anything else
+ * stays plain text.
  */
 
-const INLINE = /\[([^\]]+)\]\(((?:\/|https:\/\/)[^\s)]*)\)|\*\*([^*]+)\*\*/g;
+const INLINE = /\[([^\]]+)\]\(((?:\/|https:\/\/|mailto:)[^\s)]*)\)|\*\*([^*]+)\*\*/g;
 
 function inline(text: string, onNavigate?: () => void): ReactNode[] {
   const out: ReactNode[] = [];
@@ -23,6 +24,12 @@ function inline(text: string, onNavigate?: () => void): ReactNode[] {
         <Link key={index} href={href} onClick={onNavigate} className="font-medium text-accent underline underline-offset-2">
           {label}
         </Link>,
+      );
+    } else if (href.startsWith("mailto:")) {
+      out.push(
+        <a key={index} href={href} className="font-medium text-accent underline underline-offset-2">
+          {label}
+        </a>,
       );
     } else {
       out.push(

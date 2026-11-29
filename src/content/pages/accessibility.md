@@ -35,8 +35,8 @@ Before changes go live we check heading structure, labels, colour contrast and k
 If something on this website is hard to use, please tell us. Describe the page, what you were trying to do and, if you are comfortable sharing it, what device or assistive technology you use.
 
 - Use the [contact form](/contact) and choose "Something else"
-- Or email **[hello@graincoastlabs.com]**
+- Or email **[graincoastlabs@gmail.com](mailto:graincoastlabs@gmail.com)**
 
-We aim to reply within [response time, e.g. 5 working days]. If you need information from the website in a different format, ask and we will do our best to provide it.
+We aim to reply within 5 working days. If you need information from the website in a different format, ask and we will do our best to provide it.
 
 *This statement was last reviewed on 28 November 2026.*

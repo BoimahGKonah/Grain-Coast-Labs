@@ -72,7 +72,7 @@ export const waitlist = {
   eyebrow: "Waitlist",
   title: "Be first to hear when cohorts open",
   text: "Join the waitlist and we'll contact you when applications open for your track. No spam, and you can leave the list at any time.",
-  datesAndFees: "Cohort dates and fees: [TO BE ANNOUNCED]",
+  datesAndFees: "Cohort dates and fees will be announced to the waitlist first.",
   trackOptions: [
     "AI & Machine Learning",
     "Full-Stack Web Development",

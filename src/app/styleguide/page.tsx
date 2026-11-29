@@ -74,7 +74,7 @@ const typeScale = [
   {
     label: "Small · Inter 400",
     className: "text-sm text-muted",
-    sample: "Monrovia, Liberia · [Launch date]",
+    sample: "Monrovia, Liberia · graincoastlabs@gmail.com",
   },
 ];
 

@@ -4,6 +4,7 @@ import { AskGrainLauncher } from "@/components/assistant/AskGrainLauncher";
 import { NewsletterBand } from "@/components/layout/NewsletterBand";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { liteModeBootScript } from "@/lib/lite-mode";
 import { defaultDescription, homeTitle, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <NewsletterBand />
         <SiteFooter />
+        <WhatsAppButton />
         <AskGrainLauncher />
       </body>
     </html>
