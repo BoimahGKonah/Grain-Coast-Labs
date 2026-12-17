@@ -129,7 +129,7 @@ export async function POST(request: Request) {
         } else if (error instanceof Anthropic.APIError) {
           // The provider's own error text (never the visitor's message), e.g. a
           // billing or access problem, so it can be fixed from the logs.
-          console.error(`[assistant] API error ${error.status} (${assistant.via}): ${error.message.slice(0, 300)}`);
+          console.error(`[assistant] API error ${error.status} (${assistant.via}): ${error.message.slice(0, 800)}`);
         } else {
           console.error("[assistant] stream failed (network or server error)");
         }
