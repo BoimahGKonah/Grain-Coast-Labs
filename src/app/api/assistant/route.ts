@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { readJson } from "@/lib/api";
+import { getAssistantClient } from "@/lib/assistant/client";
 import { knowledgeBase } from "@/lib/assistant/knowledge";
 import { assistantInstructions } from "@/lib/assistant/prompt";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
@@ -16,11 +17,8 @@ import { clientIp, rateLimit } from "@/lib/rate-limit";
  * Privacy: message text is never logged; only token counts and stop reasons.
  */
 
-const MODEL = "claude-opus-5-5";
 const MAX_TURNS = 12; // messages sent to the model (older turns are dropped)
 const MAX_CHARS = 1500; // per message
-
-const client = new Anthropic(); // reads ANTHROPIC_API_KEY from the environment
 
 const bodySchema = z.object({
   messages: z
@@ -46,9 +44,13 @@ function json(body: { ok: false; message: string }, status: number, headers?: He
 }
 
 export async function POST(request: Request) {
-  if (!process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_AUTH_TOKEN) {
+  // Vercel AI Gateway (built-in sign-in on Vercel, or AI_GATEWAY_API_KEY),
+  // else ANTHROPIC_API_KEY. See src/lib/assistant/client.ts.
+  const assistant = await getAssistantClient();
+  if (!assistant) {
     return json({ ok: false, message: NOT_CONFIGURED }, 503);
   }
+  const { client, model } = assistant;
 
   // Chat is chattier than a form: 30 messages per visitor per 15 minutes.
   const limit = rateLimit(`assistant:${clientIp(request)}`, 30);
@@ -75,20 +77,14 @@ export async function POST(request: Request) {
   if (!history.length || history[history.length - 1].role !== "user") {
     return json({ ok: false, message: "Please type a question." }, 400);
   }
-  const messages: Anthropic.Beta.BetaMessageParam[] = history.map((m) => ({
+  const messages: Anthropic.MessageParam[] = history.map((m) => ({
     role: m.role,
     content: m.content,
   }));
 
-  const stream = client.beta.messages.stream({
-    model: MODEL,
-    max_tokens: 4096, // replies are meant to be short; this caps cost per message
-    // Short factual chat: low effort keeps replies quick and cheap.
-    output_config: { effort: "low" },
-    // If the model declines on a safety classifier, the API retries on a
-    // fallback model inside the same call.
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
+  const stream = client.messages.stream({
+    model,
+    max_tokens: 1024, // replies are meant to be short; this caps cost per message
     system: [
       { type: "text", text: assistantInstructions },
       // Stable knowledge base, cached: repeat questions read it at ~10% cost.
@@ -127,11 +123,11 @@ export async function POST(request: Request) {
           return;
         }
         if (error instanceof Anthropic.AuthenticationError) {
-          console.error("[assistant] API key rejected (check ANTHROPIC_API_KEY)");
+          console.error(`[assistant] sign-in rejected (${assistant.via})`);
         } else if (error instanceof Anthropic.RateLimitError) {
-          console.warn("[assistant] Anthropic rate limit reached");
+          console.warn(`[assistant] rate limit reached (${assistant.via})`);
         } else if (error instanceof Anthropic.APIError) {
-          console.error(`[assistant] API error ${error.status}`);
+          console.error(`[assistant] API error ${error.status} (${assistant.via})`);
         } else {
           console.error("[assistant] stream failed (network or server error)");
         }
