@@ -125,7 +125,8 @@ Listed with explanations in `.env.example`. Never commit `.env`.
 | `DATABASE_URL` | Yes | Database address. Locally `file:./dev.db`; in production the **pooled** PostgreSQL URL |
 | `DIRECT_URL` | Production | The **direct** PostgreSQL URL, used for migrations |
 | `SITE_URL` | Production | Your public address, e.g. `https://graincoastlabs.com` (no trailing slash) |
-| `AI_GATEWAY_API_KEY` | Optional | Ask Grain via Vercel AI Gateway. Not needed on Vercel: there it signs in by itself and bills the team's AI Gateway balance |
+| `ASK_GRAIN_AI` | Optional | Set to `on` (on Vercel) to switch on the Ask Grain chat via Vercel AI Gateway with no key; needs paid AI Gateway credit. Off by default: visitors get a plain welcome with links |
+| `AI_GATEWAY_API_KEY` | Optional | Ask Grain via Vercel AI Gateway with a key (works anywhere) |
 | `ANTHROPIC_API_KEY` | Optional | Ask Grain straight to Anthropic instead (billed per message to that account) |
 | `RESEND_API_KEY`, `NOTIFY_EMAIL_TO`, `NOTIFY_EMAIL_FROM` | Optional | Email notification for each new contact message |
 

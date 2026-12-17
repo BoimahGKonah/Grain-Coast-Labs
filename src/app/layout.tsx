@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { AskGrainLauncher } from "@/components/assistant/AskGrainLauncher";
+import { assistantEnabled } from "@/lib/assistant/client";
 import { NewsletterBand } from "@/components/layout/NewsletterBand";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -62,7 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <NewsletterBand />
         <SiteFooter />
         <WhatsAppButton />
-        <AskGrainLauncher />
+        <AskGrainLauncher aiEnabled={assistantEnabled()} />
       </body>
     </html>
   );

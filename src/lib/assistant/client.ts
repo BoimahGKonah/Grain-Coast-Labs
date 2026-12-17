@@ -7,14 +7,25 @@ import { getVercelOidcToken } from "@vercel/oidc";
  *
  * 1. AI_GATEWAY_API_KEY: Vercel AI Gateway with a key (any host, including
  *    local development).
- * 2. On Vercel with no key: Vercel AI Gateway signed in with the project's
- *    built-in OIDC token. Nothing to set up; usage is billed to the Vercel
- *    team's AI Gateway balance.
+ * 2. ASK_GRAIN_AI=on, deployed on Vercel: Vercel AI Gateway signed in with
+ *    the project's built-in OIDC token. No key needed; usage is billed to the
+ *    Vercel team's AI Gateway balance (Claude needs paid AI Gateway credit:
+ *    the free tier has no Claude models).
  * 3. ANTHROPIC_API_KEY: straight to Anthropic.
  *
  * Returns null when none is available, so the chat can say it isn't
  * switched on yet instead of failing.
  */
+
+/** True when Ask Grain's AI is set up. When false, the site shows a plain
+ *  welcome with links instead of the chat. Read at build/render time. */
+export function assistantEnabled(): boolean {
+  return Boolean(
+    process.env.AI_GATEWAY_API_KEY ||
+      process.env.ANTHROPIC_API_KEY ||
+      process.env.ASK_GRAIN_AI === "on",
+  );
+}
 
 const GATEWAY_URL = "https://ai-gateway.vercel.sh";
 
@@ -39,7 +50,9 @@ async function oidcToken(): Promise<string | null> {
 }
 
 export async function getAssistantClient(): Promise<AssistantClient | null> {
-  const gatewayKey = process.env.AI_GATEWAY_API_KEY || (await oidcToken());
+  const gatewayKey =
+    process.env.AI_GATEWAY_API_KEY ||
+    (process.env.ASK_GRAIN_AI === "on" ? await oidcToken() : null);
   if (gatewayKey) {
     return {
       client: new Anthropic({ apiKey: gatewayKey, baseURL: GATEWAY_URL }),
